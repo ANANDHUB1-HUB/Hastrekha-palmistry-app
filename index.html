@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hastrekha</title>
+<meta name="claude:search" content="A palm reading and palmistry learning app in English and Hindi. Upload a palm photo and Claude finds the lines, draws them on the photo and gives a reading, line by line, with predictions on love, marriage age, partner, children and career, and a one-page summary. Also has a debate between two palmists, a two-person palm match with a score out of 36, six lessons with quizzes, a game of guessing whose hand it is and a shareable card. Looks like a hand-painted Indian palmist's signboard in marigold and red. Hast rekha, hand reading, Samudrik Shastra.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Kaushan+Script&family=Mukta:wght@400;600;700&family=Rozha+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="at-gate">
+<section id="gate" aria-labelledby="gateh">
+  <div class="gate-top"><span class="logo">Hastrekha <span lang="hi">हस्तरेखा</span></span><button id="glang" type="button" lang="hi">हिंदी</button></div>
+  <div class="gate-in">
+    <div class="gate-say">
+      <p id="kept" hidden></p>
+      <h1 id="gateh" data-hi="आप अपनी क़िस्मत बदल सकते हैं।">You can change your own fate.</h1>
+      <p class="script" data-hi="मेहनत, निरंतरता और अपने काम के प्रति सकारात्मक सोच से आप अपना जीवन बदल सकते हैं, और बेहतर बन सकते हैं, और एक बेहतर भविष्य बना सकते हैं।">With hard work, consistency and a positive attitude towards what you do, you can change your life, become better and build a better future.</p>
+      <button id="enter" class="btn" type="button" data-hi="मेरी हथेली खोलिए">Open my palm</button>
+    </div>
+    <svg id="gatehand" viewBox="0 26 400 534" role="img" aria-label="A hand whose lines turn gold"></svg>
+  </div>
+</section>
+<header>
+  <a class="logo" href="#read">Hastrekha <span lang="hi">हस्तरेखा</span></a>
+  <nav aria-label="Sections">
+    <a href="#read" data-hi="हथेली पढ़ें">Read</a>
+    <a href="#learn" data-hi="सीखें">Learn</a>
+    <a href="#match" data-hi="मिलान">Match</a>
+    <a href="#practice" data-hi="अभ्यास">Practise</a>
+  </nav>
+  <button id="lang" type="button" lang="hi">हिंदी</button>
+</header>
+
+<main id="read" class="view">
+  <section class="hero">
+    <div class="say">
+      <h1 data-hi="आपका भविष्य आपके हाथ में है">Your future is in your hand</h1>
+      <p class="lead" data-hi="प्रेम, विवाह की उम्र, जीवनसाथी, करियर। हथेली दिखाइए, हर रेखा अपनी बात कहेगी।">Love, marriage age, partner, career. Show your palm and let every rekha speak.</p>
+      <div class="you">
+        <label for="dob"><span data-hi="जन्म तारीख़">Date of birth</span><input id="dob" type="date" min="1925-01-01" autocomplete="off"></label>
+        <label for="status2"><span data-hi="अभी आप">Right now you are</span><select id="status2"><option value="" data-hi="न बताएँ">Rather not say</option><option value="single" data-hi="अकेले">Single</option><option value="in a relationship" data-hi="रिश्ते में">In a relationship</option><option value="married" data-hi="विवाहित">Married</option></select></label>
+      </div>
+      <p id="born" role="status"></p>
+      <details class="which"><summary data-hi="कौन सा हाथ दूँ, दायाँ या बायाँ?">Which hand, right or left?</summary>
+        <p data-hi="अपना लिखने वाला हाथ दीजिए, लड़का हो या लड़की। और हर बार वही हाथ दीजिए, ताकि रीडिंग न बदले।"><b>Give your writing hand, boy or girl. Use the same hand every time so your reading stays the same.</b></p>
+        <p data-hi="पुरानी भारतीय परंपरा: पुरुष का दायाँ, स्त्री का बायाँ हाथ। आज के कई हस्तरेखाविद् सबके दोनों हाथ देखते हैं: दूसरा हाथ जो आप लेकर जन्मे, लिखने वाला हाथ जो आपने बनाया।">Older Indian custom: right hand for men, left for women. Many palmists today treat everyone alike: the other hand shows what you were born with, the writing hand what you made of it.</p></details>
+      <div class="acts">
+        <label class="btn" for="photo"><span data-hi="हथेली की फ़ोटो चुनें">Choose a palm photo</span></label>
+        <input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+        <button id="again" class="btn alt" type="button" hidden data-hi="फिर से पढ़ें">Read again</button>
+        <button id="stop" class="btn alt" type="button" hidden data-hi="रोकें">Stop</button>
+      </div>
+      <div id="wait" hidden><div class="toon" data-toon="pandit"></div><div class="toon" data-toon="tickle"></div></div>
+      <p id="status" role="status"></p>
+      <ul class="tips" id="tips">
+        <li data-hi="दिन की रोशनी में, बिना फ़्लैश">Daylight, no flash</li>
+        <li data-hi="हाथ खुला, उँगलियाँ ऊपर">Hand open, fingers up</li>
+        <li data-hi="पूरी हथेली दिखे">Whole palm in the frame</li>
+      </ul>
+      <p class="small" data-hi="फ़ोटो और आपकी उम्र पढ़ने के लिए Claude को भेजी जाती है। फ़ोटो सहेजी नहीं जाती। रीडिंग सिर्फ़ इसी डिवाइस पर रहती है, ताकि हर बार वही मिले। किसी और की हथेली उनकी अनुमति से ही लें।">Your photo and age go to Claude to be read. The photo is not saved. Your reading is kept only on this device, so it stays the same each time. Use someone else’s palm only with their permission.</p>
+    </div>
+    <div class="stage">
+      <svg id="palm" role="img" aria-label="Palm with its lines marked"></svg>
+      <div class="chips" id="chips"></div>
+    </div>
+  </section>
+
+  <div id="deck">
+    <div class="bar"><div id="tabs" role="tablist" aria-label="Chapters"></div></div>
+  <section class="vow chap" role="tabpanel" hidden>
+    <div class="vow-in">
+      <svg id="powerhand" viewBox="0 26 400 534" aria-hidden="true"></svg>
+      <div class="vow-say">
+        <h2 data-hi="आप अपनी क़िस्मत बदल सकते हैं।">You can change your own fate.</h2>
+        <p class="script" data-hi="मेहनत, निरंतरता और अपने काम के प्रति सकारात्मक सोच से आप अपना जीवन बदल सकते हैं, और बेहतर बन सकते हैं, और एक बेहतर भविष्य बना सकते हैं।">With hard work, consistency and a positive attitude towards what you do, you can change your life, become better and build a better future.</p>
+      </div>
+    </div>
+  </section>
+  <section class="result chap" role="tabpanel" hidden>
+    <div class="ch"><div class="toon" data-toon="lines"></div><div><h2 data-hi="रेखा दर रेखा">Rekha by rekha</h2><p class="small" id="which"></p></div></div>
+    <div class="car" id="flow" tabindex="0" role="group" aria-label="Rekha by rekha"></div><div class="arrows" data-for="flow"></div>
+  </section>
+  <section class="open sparks chap" role="tabpanel" hidden>
+    <div class="ch"><div class="toon" data-toon="pandit"></div><div class="toon side" data-toon="planet"></div><div><h2 id="headline"></h2></div></div>
+    <div id="spark"></div>
+    <div id="house"></div>
+  </section>
+  <section class="sparks chap" role="tabpanel" hidden>
+    <div class="ch"><div class="toon" data-toon="secret"></div><div><h2 data-hi="राज़ जो आपकी हथेली ने खोल दिए">Secrets your palm gave away</h2></div></div>
+    <div id="secrets"></div>
+  </section>
+  <section class="soon chap" role="tabpanel" hidden>
+    <div class="ch"><div class="toon" data-toon="snack"></div><div class="toon side" data-toon="love"></div><div><h2 id="soonh" data-hi="प्रेम, विवाह और आगे का जीवन">Love, marriage and what comes next</h2></div></div>
+    <div class="car some" id="topics" tabindex="0" role="group" aria-label="Predictions"></div><div class="arrows" data-for="topics"></div>
+    <div id="timewrap"><h3 data-hi="आपका आने वाला समय">Your years ahead</h3><ol id="time"></ol></div>
+  </section>
+  <section class="today chap" role="tabpanel" hidden>
+    <div class="ch"><div class="toon" data-toon="today"></div><div><h2 data-hi="आज का दिन सबसे अच्छा कैसे बने">Make today your best day</h2><p id="dayname"></p></div></div>
+    <div id="kit"></div>
+    <div id="day" aria-live="polite"></div>
+  </section>
+  <section class="up chap" role="tabpanel" hidden>
+    <div class="ch"><div class="toon" data-toon="plan"></div><div><h2 data-hi="अब ऊपर उठने का समय">Now rise: your plan</h2><p class="lead" data-hi="रेखाएँ रास्ता दिखाती हैं। चलना आपको है।">The lines show the road. The walking is yours.</p></div></div>
+    <div class="car" id="plan" tabindex="0" role="group" aria-label="Your plan"></div><div class="arrows" data-for="plan"></div>
+  </section>
+  <section class="ask chap" role="tabpanel" hidden>
+        <div>
+      <div class="toon" data-toon="ask"></div>
+      <h2 data-hi="अपनी हथेली के बारे में पूछें">Ask about this palm</h2>
+      <form id="askform">
+        <label for="q" class="small" data-hi="आपका सवाल">Your question</label>
+        <div class="row"><input id="q" maxlength="400" autocomplete="off"><button class="btn" data-hi="पूछें">Ask</button></div>
+      </form>
+      <div id="answer" class="talk" aria-live="polite"></div>
+    </div>
+    <div>
+      <h2 data-hi="आपका हस्त कार्ड">Your palm card</h2>
+      <p data-hi="साझा करने के लिए एक चित्र। इसमें आपकी फ़ोटो या असली रेखाएँ नहीं होतीं।">A picture to share. It never contains your photo or your real lines.</p>
+      <img id="card" alt="">
+      <button id="save" class="btn" type="button" hidden data-hi="कार्ड सहेजें">Save card</button>
+      <p class="small" id="savenote" role="status"></p>
+    </div>
+  
+  </section>
+  <section class="pad chap" role="tabpanel" hidden>
+    <div class="ch"><div class="toon" data-toon="pandit"></div><div class="toon side" data-toon="doctor"></div><div><h2 data-hi="हस्त पर्ची: पूरी हथेली, एक पन्ने पर">Hast Parchi: your whole palm on one page</h2></div></div>
+    <div id="parchi"></div>
+  </section>
+  <section class="duel chap" role="tabpanel" hidden>
+    <div class="wrap"><div class="ch"><div class="toon" data-toon="gurus"></div><div><h2 data-hi="दो गुरु, एक हथेली">Two gurus, one palm</h2><p data-hi="एक ही रेखा, दो मत। उन्हें बहस करने दीजिए।">One line, two opinions. Let them argue it out.</p></div></div>
+      <div class="car" id="duo" tabindex="0" role="group" aria-label="Debate and verdict"><div id="debate" aria-live="polite"></div><div id="verdict"></div></div><div class="arrows" data-for="duo"></div>
+      <button id="argue" class="btn" type="button" data-hi="इस हथेली पर बहस शुरू करें">Start the debate on this palm</button></div>
+  </section>
+  <section class="vow chap" role="tabpanel" hidden>
+    <div class="vow-in">
+      <svg id="vowhand" viewBox="0 26 400 534" aria-hidden="true"></svg>
+      <div class="vow-say">
+        <h2 data-hi="रेखाएँ बदलने के लिए ही बनी हैं।">Lines are meant to be changed.</h2>
+        <p class="script" data-hi="आपका हुनर उन्हें खींचता है। आपकी मेहनत उन्हें गहरा करती है। आपकी सकारात्मक सोच उन्हें चमकाती है।">Your skills draw them. Your hard work deepens them. Your positivity makes them shine.</p>
+        <p class="lead" data-hi="अभी अपनी रेखाओं से ख़ुश नहीं? जाइए, उन्हें बदलिए। फिर लौटिए, और एक बेहतर भविष्य देखिए।">Not happy with your lines yet? Go and change them. Then come back and see a better future.</p>
+        <form id="vowform"><label for="vow" data-hi="तब तक मेरा एक वादा">My one promise until then</label>
+          <div class="row"><input id="vow" maxlength="90" autocomplete="off"><button class="btn" data-hi="वादा रखें">Keep it</button></div></form>
+        <p id="vownote" role="status"></p>
+      </div>
+    </div>
+  </section>
+    <div class="turn"><button class="btn alt" type="button" id="prev"></button><button class="btn" type="button" id="nextc"></button></div>
+  </div>
+</main>
+
+<main id="learn" class="view" hidden>
+  <section class="hero slim">
+    <div class="say">
+      <h1 data-hi="हाथ पढ़ना सीखें">Learn to read a hand</h1>
+      <p class="lead" id="rank"></p>
+      <ol id="lessons"></ol>
+    </div>
+    <div class="stage"><svg id="chart" role="img" aria-label="Palm diagram for the lesson"></svg><div class="chips" id="lchips"></div></div>
+  </section>
+  <section class="result" id="lesson"></section>
+  <section class="ask one">
+    <div>
+      <div class="toon" data-toon="teach"></div>
+      <h2 data-hi="गुरु से पूछें">Ask the teacher</h2>
+      <form id="teachform">
+        <label for="tq" class="small" data-hi="हस्तरेखा के बारे में कोई भी सवाल">Any question about palmistry</label>
+        <div class="row"><input id="tq" maxlength="400" autocomplete="off"><button class="btn" data-hi="पूछें">Ask</button></div>
+      </form>
+      <div id="tanswer" class="talk" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<main id="match" class="view" hidden>
+  <section class="hero slim">
+    <div class="say">
+      <h1 data-hi="दो हथेलियाँ, एक कहानी">Two palms, one story</h1>
+      <p class="lead" data-hi="जोड़ी, पक्के दोस्त या भाई-बहन: देखिए कितनी बनती है। या जानिए आप माँ पर गए हैं या पापा पर।">Couple, best friends or siblings: see where you click and clash. Or find out if you are more like Mom or Dad.</p>
+      <form id="mform">
+        <label for="mtype"><span data-hi="आप दोनों">You two are</span><select id="mtype"><option value="friends" data-hi="दोस्त">Friends</option><option value="couple" data-hi="जोड़ी">A couple</option><option value="siblings" data-hi="भाई-बहन">Siblings</option><option value="parents" data-hi="मैं, माँ और पापा">Me, Mom and Dad</option></select></label>
+        <div class="pair" id="mpair"></div>
+        <p class="small" id="famnote" hidden data-hi="आप किस पर गए हैं? मज़े के लिए। हथेली यह नहीं बता सकती कि कौन किसका रिश्तेदार है।">Who do you take after? Just for fun: palms cannot show who is related to whom.</p>
+        <p class="small" data-hi="दोनों की अनुमति से ही। फ़ोटो पढ़ने के लिए Claude को जाती हैं, यह ऐप उन्हें सहेजता नहीं।">Only with both people’s permission. The photos go to Claude to be read; this app does not save them.</p>
+        <div class="acts"><button class="btn" id="mgo" data-hi="मिलान देखें">See our match</button><button class="btn alt" type="button" id="mstop" hidden data-hi="रोकें">Stop</button></div>
+        <p id="mstatus" role="status"></p>
+      </form>
+    </div>
+    <div class="stage" id="mhands"></div>
+  </section>
+  <section class="mres"><div class="toon" data-toon="five"></div><div id="mres"></div></section>
+  <section class="ask one"><div>
+    <h2 data-hi="आपका मिलान कार्ड">Your match card</h2>
+    <img id="mcard" alt="">
+    <button id="msave" class="btn" type="button" hidden data-hi="कार्ड सहेजें">Save card</button>
+    <p class="small" id="msavenote" role="status"></p>
+  </div></section>
+</main>
+
+<main id="practice" class="view" hidden>
+  <section class="hero slim">
+    <div class="say">
+      <h1 data-hi="यह हाथ किसका है?">Whose hand is this?</h1>
+      <p class="lead" data-hi="आठ रहस्यमय हाथ: सितारा, कप्तान, जासूस और कई और। पहले रेखाएँ पढ़ें, फिर पहचानें।">Eight mystery hands: a star, a captain, a detective and more. Read the lines, then name the owner.</p>
+      <div id="game"></div>
+    </div>
+    <div class="stage"><svg id="mystery" role="img" aria-label="Practice palm"></svg></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-hi="हस्तरेखा एक परंपरा है, यहाँ आनंद के लिए पढ़ी गई है। जीवन के बड़े निर्णय अपनी समझ से लें।">Palmistry is a tradition, read here for fun. Make your big life decisions with your own judgement.</p>
+    <p id="tally"></p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="snap.js"></script>
+<script src="toons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
